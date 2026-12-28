@@ -98,14 +98,19 @@ func validateGuess(secret string, guess string) Result {
 		correctSymbols   int
 	)
 
-	for i, g := range guess {
-		s := rune(secret[i])
-		if g == s {
-			correctPositions += 1
+	// Reserve exact matches before counting misplaced symbols.
+	remaining := make(map[byte]int)
+	for i := 0; i < len(secret); i++ {
+		if secret[i] == guess[i] {
+			correctPositions++
 		} else {
-			if strings.ContainsRune(secret, g) {
-				correctSymbols += 1
-			}
+			remaining[secret[i]]++
+		}
+	}
+	for i := 0; i < len(guess); i++ {
+		if secret[i] != guess[i] && remaining[guess[i]] > 0 {
+			correctSymbols++
+			remaining[guess[i]]--
 		}
 	}
 

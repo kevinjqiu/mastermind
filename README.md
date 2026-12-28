@@ -27,17 +27,20 @@ e.g., if your secret is 1234:
     $ go run main.go 1234
     |solution_space| = 1296
     guess = 1122
-    result = (1, 3)
-    |solution_space| = 100
-    guess = 6512
-    result = (0, 2)
-    |solution_space| = 21
-    guess = 4221
-    result = (1, 3)
-    |solution_space| = 4
+    result = (1, 1)
+    |solution_space| = 208
+    guess = 2332
+    result = (1, 1)
+    |solution_space| = 35
+    guess = 5242
+    result = (1, 1)
+    |solution_space| = 7
+    guess = 3412
+    result = (0, 4)
+    |solution_space| = 2
     guess = 1234
     result = (4, 0)
-    Solved in 4 steps
+    Solved in 5 steps
 
 You can also build the binary:
 
