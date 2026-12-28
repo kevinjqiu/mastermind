@@ -79,7 +79,10 @@ func TestValidateGuessRepeatedSymbols(t *testing.T) {
 		Symbols:   "1234567890",
 		Secret:    "1234",
 	}
-	assert.Equal(t, game.validateGuess("1122"), Result{1, 3})
+	assert.Equal(t, Result{1, 1}, game.validateGuess("1122"))
+	assert.Equal(t, Result{1, 0}, game.validateGuess("2222"))
+	assert.Equal(t, Result{0, 4}, validateGuess("1122", "2211"))
+	assert.Equal(t, Result{2, 0}, validateGuess("1122", "1111"))
 }
 
 func TestGenerateSolutionSpace(t *testing.T) {
